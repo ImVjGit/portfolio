@@ -1,3 +1,6 @@
 *.bak
 .DS_Store
 node_modules/
+.playworkmore.png
+.playwright-mcp/
+.playwright-mcp

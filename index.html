@@ -2,310 +2,307 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vijay Girange — Java Developer</title>
-<meta name="description" content="Vijay Girange — Java Developer | Spring Boot · Microservices · AWS">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vijay Girange — Beautiful websites, built simply | Pune</title>
+<meta name="description" content="Custom-coded websites, WhatsApp enquiries, payments and CRMs for Indian businesses. Domain to launch to care, from one developer in Pune.">
+<meta name="theme-color" content="#f5f5f7">
+
+<!-- Open Graph (WhatsApp / LinkedIn previews) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vijay Girange — Beautiful websites, built simply | Pune">
+<meta property="og:description" content="Custom-coded websites, WhatsApp enquiries, payments and CRMs for Indian businesses. Domain to launch to care, from one developer in Pune.">
+<meta property="og:url" content="https://imvjgit.github.io/portfolio/">
+<meta property="og:image" content="https://imvjgit.github.io/portfolio/screenshots/asvora-technologies.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<meta name="msapplication-TileColor" content="#0b6b4f">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <canvas id="bgCanvas" aria-hidden="true"></canvas>
-  <div class="boot-overlay" id="bootOverlay">
-  <div class="boot-terminal">
-    <div class="boot-title">Vijay Girange</div>
-    <div class="boot-subtitle">Java Developer · Building Scalable Backend Systems</div>
-    <div class="boot-progress"><div class="boot-progress-bar" id="bootProgressBar"><div class="boot-progress-glow"></div></div></div>
-    <div class="boot-logs" id="bootLogs"></div>
-  </div>
-</div>
-<div class="cursor-glow" id="cursorGlow"></div>
-<div class="grid-bg"></div>
 
-<nav class="nav" id="nav">
-  <div class="nav-path"><span class="nav-coffee">☕</span> <span>~</span>/vijay-girange</div>
-  <div class="nav-links" id="navLinks">
-    <a href="#about" class="nav-link active" style="--nav-delay:0s">About</a>
-    <a href="#skills" class="nav-link" style="--nav-delay:0.3s">Skills</a>
-    <a href="#experience" class="nav-link" style="--nav-delay:0.6s">Exp</a>
-    <a href="#projects" class="nav-link" style="--nav-delay:0.9s">Work</a>
-    <a href="#contact" class="nav-link" style="--nav-delay:1.2s">Contact</a>
-    <a href="#rag" class="nav-link nav-chat" style="--nav-delay:1.5s">💬 Chat</a>
-  </div>
-</nav>
-
-<section class="hero" id="hero">
-  <div class="spring-leaf" aria-hidden="true">
-    <svg viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M60 0 C85 20 108 50 105 80 C102 110 80 140 50 155 C25 140 10 110 12 85 C14 60 30 25 60 0Z"
-        fill="currentColor" opacity="0.25" />
-      <path d="M60 0 C70 35 75 60 70 90 C65 115 55 130 50 155"
-        stroke="currentColor" stroke-width="1.5" opacity="0.35" fill="none" />
-      <path d="M60 0 Q75 40 70 80 Q60 110 50 155"
-        stroke="currentColor" stroke-width="0.8" opacity="0.3" fill="none" />
-    </svg>
-  </div>
-  <h1 class="hero-name scatter-text" id="scatterName">Vijay Girange</h1>
-  <div class="hero-role">
-    <div class="hr-line hr-title title-group"><div class="java-cup"><div class="cup-steam s1"></div><div class="cup-steam s2"></div><div class="cup-steam s3"></div><div class="cup-body"><div class="cup-handle"></div></div></div>Java Developer</div>
-    <div class="hr-line hr-stack">🍃 Spring Boot</div>
-    <div class="hr-line hr-location">📍 Pune</div>
-  </div>
-  <p class="hero-desc">Java Developer specializing in Spring Boot, microservices, cloud-native architectures, and Spring AI.</p>
-  <div class="hero-cta">
-    <a href="#projects" class="btn btn-primary">View Work</a>
-    <a href="#contact" class="btn btn-ghost">Contact</a>
-  </div>
-</section>
-
-<section class="section" id="about">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-leaf" data-section="about"></div>
-      <h2 class="section-title section-motion-float" id="aboutTitle">About</h2>
+<!-- ===== Sticky nav ===== -->
+<header class="nv">
+  <div class="w">
+    <a href="#top" class="logo">Vijay Girange</a>
+    <nav id="navLinks">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="nv-actions">
+      <a href="#" data-wa class="bt nv-cta">Get started</a>
+      <button class="nv-burger" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
     </div>
-    <div class="about-grid" id="aboutGrid">
-      <div class="about-image" id="aboutImage">
-        <img src="photos/WhatsApp Image 2026-08-28 at 10.45.39 PM (1).jpeg" alt="Vijay Girange">
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <header class="hero">
+    <div class="w">
+      <p class="lab hero-lab">Freelance developer · Pune</p>
+      <h1>Websites that feel <span>effortless.</span></h1>
+      <p class="s">Custom-coded for your business — never WordPress. One person handles domain, design, build, launch and care.</p>
+      <div class="row">
+        <a href="#" data-wa class="bt">Start on WhatsApp</a>
+        <a href="#work" class="bt o">See live work</a>
       </div>
-      <div>
-        <p class="about-text reveal" id="aboutText">
-          <strong>Vijay Girange</strong> is a Java Developer with 4+ years of experience building enterprise-grade systems with Spring Boot, Microservices, and cloud-native architectures — with expertise in secure payment processing, scalable SaaS platforms, and third-party API integrations. A Spring AI practitioner, he bridges robust backend engineering with modern AI capabilities to ship high-impact, compliant software.
+    </div>
+
+    <!-- Big scaling showcase image -->
+    <div class="big" id="big">
+      <span>Asvora Technologies</span>
+      <img src="screenshots/asvora-technologies.jpg" alt="Asvora Technologies website" loading="eager" onerror="this.remove()">
+    </div>
+  </header>
+
+  <!-- ===== Proof: live work ===== -->
+  <section class="sec" id="work">
+    <div class="w">
+      <p class="lab rv">Selected work</p>
+      <h2 class="rv">Sites that earn their place.</h2>
+      <div id="wl" class="wl"><!-- rendered from WORK in script.js --></div>
+      <p class="work-more rv">…and many more projects delivered for clients across Pune and India — ask on a free call for the full list.</p>
+    </div>
+  </section>
+
+  <!-- ===== Services ===== -->
+  <section class="sec" id="services">
+    <div class="w">
+      <p class="lab rv">What I do</p>
+      <h2 class="rv">Everything, thoughtfully built.</h2>
+      <ul class="sv">
+        <li class="rv"><span>01</span><h3>Business website</h3><p>Fast, mobile-first, built around what your customers do next.</p></li>
+        <li class="rv"><span>02</span><h3>WhatsApp enquiries</h3><p>One tap opens WhatsApp with a ready message. Visitors become chats.</p></li>
+        <li class="rv"><span>03</span><h3>Online payments</h3><p>Razorpay or Stripe, paid straight into your account.</p></li>
+        <li class="rv"><span>04</span><h3>CRM &amp; admin panel</h3><p>Leads, members or orders in one dashboard you control.</p></li>
+        <li class="rv"><span>05</span><h3>AI chatbot</h3><p>Answers questions around the clock so no enquiry goes cold.</p></li>
+        <li class="rv"><span>06</span><h3>Hosting &amp; care</h3><p>Domain, hosting, SSL and backups handled. Fixes are on me.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Pricing (packages rendered from CONFIG) ===== -->
+  <section class="sec" id="pricing">
+    <div class="w">
+      <p class="lab rv">Pricing</p>
+      <h2 class="rv">Simple, fixed pricing.</h2>
+      <div id="pg" class="pg"><!-- rendered from CONFIG.packages --></div>
+      <!-- custom-cta injected after #pg -->
+      <p class="nt rv">Half to begin, half when you are happy. WhatsApp me to schedule a free call or demo first — you get a fixed quote before anything starts. Domain and hosting are bought in your name and are not included.</p>
+    </div>
+  </section>
+
+  <!-- ===== Process ===== -->
+  <section class="sec" id="process">
+    <div class="w">
+      <p class="lab rv">Process</p>
+      <h2 class="rv">Easy from day one.</h2>
+      <ol class="ps">
+        <li class="rv"><b>1</b><h3>Free call</h3><p>15 minutes about your business — scheduled over WhatsApp.</p></li>
+        <li class="rv"><b>2</b><h3>50% advance</h3><p>Scope and price locked. I start that day.</p></li>
+        <li class="rv"><b>3</b><h3>Live preview</h3><p>Watch it grow and ask for changes.</p></li>
+        <li class="rv"><b>4</b><h3>Launch</h3><p>Approve, pay the balance, own everything.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== Testimonials — horizontal carousel ===== -->
+  <section class="sec" id="proof">
+    <div class="w">
+      <p class="lab rv">Kind words</p>
+      <h2 class="rv">From clients</h2>
+    </div>
+    <div class="tst-wrap rv">
+      <div class="tst-track" id="tstTrack"><!-- rendered from CONFIG.testimonials --></div>
+      <div class="tst-fade l"></div>
+      <div class="tst-fade r"></div>
+    </div>
+    <div class="w tst-controls rv">
+      <button class="tst-btn" id="tstPrev" aria-label="Previous testimonial">←</button>
+      <div class="tst-dots" id="tstDots"></div>
+      <button class="tst-btn" id="tstNext" aria-label="Next testimonial">→</button>
+    </div>
+  </section>
+
+  <!-- ===== About + technical background ===== -->
+  <section class="sec" id="about">
+    <div class="w ab">
+      <div class="ph rv">
+        <img src="photos/WhatsApp%20Image%202026-08-28%20at%2010.45.39%20PM%20(1).jpeg"
+             alt="Vijay Girange" loading="lazy" onerror="this.remove()">
+      </div>
+
+      <div class="rv">
+        <p class="lab">Hello</p>
+        <h2>One developer, start to finish.</h2>
+        <p>I'm <b>Vijay Girange</b>. I spent years running company servers, domains and deployments, then built banking and government systems in Java. So your site is <b>built properly and kept running.</b> You talk to me directly: no agency, no account manager.</p>
+
+        <!-- Results row (edit numbers in CONFIG.stats) -->
+        <div class="nm">
+          <div><b data-n="8">0</b><span>Years in tech</span></div>
+          <div><b data-n="19">0</b><span>Projects</span></div>
+          <div><b data-n="6">0</b><span>Live sites</span></div>
+        </div>
+
+        <!-- Technical background — opens premium modal -->
+        <button type="button" class="tk-trigger" id="tkOpen">Technical background (for recruiters) →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical background modal -->
+  <div class="tk-overlay" id="tkOverlay" hidden>
+    <div class="tk-backdrop" data-tk-close></div>
+    <div class="tk-modal" role="dialog" aria-modal="true" aria-labelledby="tkTitle">
+      <div class="tk-modal-head">
+        <h3 id="tkTitle">Technical background</h3>
+        <button type="button" class="tk-x" data-tk-close aria-label="Close">×</button>
+      </div>
+      <div class="tk-modal-body">
+        <p class="tk-h">Skills</p>
+        <ul>
+          <li>Java 8–21, Spring Boot / Security / AI, Hibernate, REST, MySQL, AWS (S3, SQS, DynamoDB), Docker, Kafka, CI/CD, Razorpay, Stripe, PayPal, RAG / LLM integration.</li>
+        </ul>
+
+        <p class="tk-h">Experience</p>
+
+        <div class="tk-job">
+          <strong>Software Developer · Full-time</strong>
+          <span class="tk-date">Nov 2023 – Sep 2026 · 2 yrs 11 mos · Pune · On-site</span>
+          <ul>
+            <li>Worked on Prakruti Parikshan, a health assessment app built for the Ministry of Ayurveda's campaign — helped build the mobile app and backend, with a rule-based system mapping user responses to health categories.</li>
+            <li>Built and maintain the backend for the NPCI mandate processing pipeline — validating, parsing, encrypting, and digitally signing files before sending them back to NPCI. Zero compliance failures since it went live.</li>
+            <li>Integrated third-party bank APIs for mandate verification and execution, handling retry logic so no data is lost across high-volume batches.</li>
+            <li>Refactored core services with Spring Boot and a microservices setup — cut API response times by 50% and pushed throughput up 40%.</li>
+            <li>Tightened security across the board — RBAC, secure coding practices — improving overall security posture by around 30%.</li>
+          </ul>
+        </div>
+
+        <div class="tk-job">
+          <strong>Java Developer · Full-time</strong>
+          <span class="tk-date">May 2022 – Oct 2023 · 1 yr 6 mos · Pune · On-site</span>
+          <ul>
+            <li>Worked mainly on Hibernate-based projects — built and maintained backend features using Spring Boot and Hibernate.</li>
+            <li>Guided junior developers on project-related issues, helping them debug and work through problems as they came up.</li>
+            <li>Handled production issues as they surfaced, working to keep things stable and running smoothly.</li>
+            <li>Worked on integrating third-party APIs and refactoring existing modules for better performance.</li>
+          </ul>
+        </div>
+
+        <div class="tk-job">
+          <strong>System Engineer · Full-time</strong>
+          <span class="tk-date">Sep 2017 – Apr 2022 · 4 yrs 8 mos · India · On-site</span>
+          <ul>
+            <li>Managed the company's complete web infrastructure — domain registration, hosting procurement, server configuration, website deployment, and ongoing maintenance.</li>
+            <li>Domain management: purchase, register, renew, and manage domains for clients and company websites.</li>
+            <li>Hosting &amp; DNS: researched and configured hosting/VPS plans and DNS records pointing domains to the right servers.</li>
+            <li>Website deployment and SSL: deployed sites to production and maintained SSL certificates for secure HTTPS connections.</li>
+            <li>Server &amp; website management: monitored infrastructure, handled updates, troubleshooting, downtime, and technical support to keep sites accessible and secure.</li>
+          </ul>
+        </div>
+
+        <p class="tk-h">Education</p>
+        <ul>
+          <li>BE Computer Science — Savitribai Phule Pune University. Certifications: GitHub Copilot, Spring GenAI for Java Developers.</li>
+        </ul>
+
+        <p class="tk-links">
+          <a href="resumev2.pdf" target="_blank" rel="noopener">Resume</a> ·
+          <a href="https://github.com/ImVjGit" target="_blank" rel="noopener">GitHub</a> ·
+          <a href="https://linkedin.com/in/vijay-girange-a11890240" target="_blank" rel="noopener">LinkedIn</a>
         </p>
-        <div class="about-metrics reveal reveal-delay-1">
-          <div class="metric-item"><div class="metric-value" data-target="4">0</div><div class="metric-label">Years of Experience</div></div>
-          <div class="metric-item"><div class="metric-value" data-target="15">0</div><div class="metric-label">Projects Delivered</div></div>
-          <div class="metric-item"><div class="metric-value" data-target="100">0</div><div class="metric-label">% On-Time Delivery</div></div>
-        </div>
-        <div class="about-edu reveal reveal-delay-2">
-          <div class="edu-row"><span class="edu-label">🎓 Education</span><span class="edu-value">BE Computer Science — Savitribai Phule Pune University</span></div>
-          <div class="edu-row"><span class="edu-label">📜 Certifications</span><span class="edu-value">GitHub Copilot · Spring GenAI for Java Developers</span></div>
-        </div>
       </div>
     </div>
   </div>
-</section>
 
-<section class="section" id="rag">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-leaf" data-section="rag"></div>
-      <h2 class="section-title section-motion-pulse">Ask</h2>
-    </div>
-    <p class="rag-desc reveal" style="margin-bottom:24px">Quick answers about my experience, skills, and projects. Fully private, runs in your browser.</p>
-    <div class="rag-pipeline" id="ragPipeline" role="status" aria-live="polite">
-      <span class="pipe-stage" data-stage="question">Question</span>
-      <span class="pipe-arrow">→</span>
-      <span class="pipe-stage" data-stage="archive">Archive</span>
-      <span class="pipe-arrow">→</span>
-      <span class="pipe-stage" data-stage="scanner">Scan</span>
-      <span class="pipe-arrow">→</span>
-      <span class="pipe-stage" data-stage="processor">Process</span>
-      <span class="pipe-arrow">→</span>
-      <span class="pipe-stage" data-stage="done">Answer</span>
-    </div>
-    <div class="rag-chat">
-      <div class="rag-chat-messages" id="ragMessages" role="log" aria-live="polite">
-        <div class="rag-msg rag-msg-system"><div class="rag-msg-content">Chat with Vijay AI Assistant</div></div>
-      </div>
-      <div class="rag-chat-input-row">
-        <input type="text" class="rag-input" id="ragInput" placeholder="e.g. Ask about skills or experience..." autocomplete="off">
-        <button class="rag-send" id="ragSend">⏎</button>
-      </div>
-    </div>
-  </div>
-</section>
+  <!-- ===== FAQ ===== -->
+  <section class="sec" id="faq">
+    <div class="w fq">
+      <p class="lab rv">FAQ</p>
+      <h2 class="rv">Good questions.</h2>
 
-<section class="section" id="skills">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-leaf" data-section="skills"></div>
-      <h2 class="section-title section-motion-bounce">Skills</h2>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-card reveal">
-        <div class="skill-card-title">Languages & Frameworks</div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Java (8/11/17/21)</span><span class="skill-level expert">Expert</span></div><div class="skill-bar"><div class="skill-bar-fill" data-pct="95"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Spring Boot / MVC / Security</span><span class="skill-level expert">Expert</span></div><div class="skill-bar"><div class="skill-bar-fill" data-pct="95"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Hibernate / REST APIs / JUnit</span><span class="skill-level expert">Expert</span></div><div class="skill-bar"><div class="skill-bar-fill" data-pct="90"></div></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-1">
-        <div class="skill-card-title">Microservices & Messaging</div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Microservices Architecture</span><span class="skill-level expert">Expert</span></div><div class="skill-bar"><div class="skill-bar-fill" data-pct="90"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Apache Kafka / Event-Driven Design</span><span class="skill-level advanced">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-pct="80"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">CI/CD Pipelines / Jenkins</span><span class="skill-level advanced">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-pct="80"></div></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-2">
-        <div class="skill-card-title">Cloud & Storage</div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">AWS (S3, SQS, DynamoDB)</span><span class="skill-level advanced">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-pct="85"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">MySQL / Query Optimization</span><span class="skill-level advanced">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-pct="85"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Docker</span><span class="skill-level advanced">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-pct="80"></div></div></div>
-      </div>
-      <div class="skill-card reveal">
-        <div class="skill-card-title">Payment Integrations</div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Stripe / Stripe Connect</span><span class="skill-level advanced">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-pct="85"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">PayPal / Razorpay / Easebuzz</span><span class="skill-level advanced">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-pct="80"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Amazon Pay</span><span class="skill-level proficient">Proficient</span></div><div class="skill-bar"><div class="skill-bar-fill" data-pct="70"></div></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-1">
-        <div class="skill-card-title">Security & Standards</div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">AES Encryption / Digital Signature</span><span class="skill-level advanced">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-pct="85"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">RBAC / Webhooks / Secure Coding</span><span class="skill-level advanced">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-pct="85"></div></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-2">
-        <div class="skill-card-title">Third-Party Integrations</div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">NPCI File Processing / Bank APIs</span><span class="skill-level advanced">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-pct="85"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Twilio (OTP/SMS)</span><span class="skill-level advanced">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-pct="80"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">SonarQube / Git / Bitbucket</span><span class="skill-level expert">Expert</span></div><div class="skill-bar"><div class="skill-bar-fill" data-pct="90"></div></div></div>
-      </div>
-      <div class="skill-card reveal">
-        <div class="skill-card-title">AI & GenAI</div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Spring AI / LLM Integration</span><span class="skill-level advanced">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-pct="80"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">OpenAI / Gemini / Ollama / OpenRouter</span><span class="skill-level advanced">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-pct="80"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">RAG Pipelines / Prompt Engineering</span><span class="skill-level advanced">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-pct="80"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">MCP Server</span><span class="skill-level proficient">Proficient</span></div><div class="skill-bar"><div class="skill-bar-fill" data-pct="70"></div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
+      <details class="rv">
+        <summary>How long does it take?</summary>
+        <p>About a week for a 5-page site; two to three weeks with CRM or payments. You get a live preview link early.</p>
+      </details>
 
-<section class="section" id="experience">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-leaf" data-section="experience"></div>
-      <h2 class="section-title section-motion-spin">Experience</h2>
-    </div>
-    <div class="timeline">
-      <div class="timeline-item reveal">
-        <div class="timeline-date">Nov 2023 — Present</div>
-        <div class="timeline-role">Java Developer</div>
-        <div class="timeline-company">Artcode Private Limited · Pune</div>
-        <ul class="timeline-desc">
-          <li>Engineered payment integration modules — RESTful APIs for secure financial transaction processing</li>
-          <li>Architected high-volume transaction pipelines handling 100% data integrity across financial operations</li>
-          <li>Built payment processing engines with AES encryption, digital signing, and signature verification for financial compliance</li>
-          <li>Optimized Spring Boot microservices improving system efficiency by 40% and reducing API response times by 50%</li>
-          <li>Directed end-to-end SaaS development, reducing time-to-market by 25% and enhancing security by 30% via RBAC</li>
-          <li>Mentored 5+ junior developers, reducing onboarding time by 40%</li>
-        </ul>
-      </div>
-      <div class="timeline-item reveal reveal-delay-1">
-        <div class="timeline-date">May 2022 — Oct 2023</div>
-        <div class="timeline-role">Java Developer</div>
-        <div class="timeline-company">Maxgen Technologies Pvt. Ltd. · Pune</div>
-        <ul class="timeline-desc">
-          <li>Engineered scalable web applications using Spring Boot and Hibernate, reducing system latency by 35%</li>
-          <li>Resolved 150+ production issues achieving 99.8% application uptime</li>
-          <li>Automated CI/CD pipelines reducing manual deployment efforts by 50%</li>
-          <li>Integrated third-party APIs reducing system failures by 25% and improved code efficiency by 30%</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+      <details class="rv">
+        <summary>Who owns the domain and code?</summary>
+        <p>You. Everything is registered in your name and handed over at launch.</p>
+      </details>
 
-<section class="section" id="projects">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-leaf" data-section="projects"></div>
-      <h2 class="section-title section-motion-sway">Projects</h2>
-    </div>
-    <div class="projects-grid">
-      <div class="project-card reveal">
-        <div class="project-tags"><span class="project-tag">Spring Boot</span><span class="project-tag">NPCI</span><span class="project-tag">Java</span></div>
-        <div class="project-title">Payment File Processing System</div>
-        <div class="project-desc">NPCI integration with Digital Signature, Bank APIs, and Webhooks. Receives XML/TXT mandate files, processes through validation, parsing, AES encryption, and digital signature verification. 100% data integrity across high-volume batches with zero production incidents.</div>
-      </div>
-      <div class="project-card reveal reveal-delay-1">
-        <div class="project-tags"><span class="project-tag">Spring Boot</span><span class="project-tag">AWS</span><span class="project-tag">Government</span></div>
-        <div class="project-title">Prakruti Parikshan</div>
-        <div class="project-desc">Ministry of Ayurveda, Govt. of India. Health-tech platform digitizing Ayurvedic body constitution assessments. Two-role system with configurable rule engine, RBAC, and AWS S3 storage. Covers all scoring logic for Vata, Pitta, Kapha types.</div>
-      </div>
-      <div class="project-card reveal reveal-delay-2">
-        <div class="project-tags"><span class="project-tag">Kafka</span><span class="project-tag">Twilio</span><span class="project-tag">Jenkins</span></div>
-        <div class="project-title">Raincheck - Social Feed App</div>
-        <div class="project-desc">Social app with chat, feeds, and Kafka-powered scheduler. Messages produced at creation time and consumed at exact delivery timestamp. Twilio handles OTP across registration, login, and profile updates.</div>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-tags"><span class="project-tag">PayPal</span><span class="project-tag">RBAC</span><span class="project-tag">Spring Security</span></div>
-        <div class="project-title">CPA Document Portal</div>
-        <div class="project-desc">Three-role document platform (Admin, Sub-Admin, User). PayPal integration for payments, dynamic RBAC for real-time permission management, and webhooks for async payment confirmation.</div>
-      </div>
-      <div class="project-card reveal reveal-delay-1">
-        <div class="project-tags"><span class="project-tag">Stripe</span><span class="project-tag">Stripe Connect</span><span class="project-tag">QR Code</span></div>
-        <div class="project-title">Uru Uru - Music Marketplace</div>
-        <div class="project-desc">Artist-first music marketplace with QR codes for each album/track. Stripe Connect handles artist onboarding and instant fund routing. S3 stores audio, album art, and profiles in separate buckets.</div>
-      </div>
-      <div class="project-card reveal reveal-delay-2">
-        <div class="project-tags"><span class="project-tag">Spring AI</span><span class="project-tag">OpenRouter</span><span class="project-tag">Live</span></div>
-        <div class="project-title">Pen & Page - AI Quotes Generator</div>
-        <div class="project-desc">Live at penspaper.in. Quotes generation app using OpenRouter API for multiple LLM models. Prompt engineering for quote style, length, and context control. Includes quote history feature.</div>
-        <a href="https://penspaper.in" class="project-link" target="_blank" rel="noopener">Visit Site →</a>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-tags"><span class="project-tag">RAG</span><span class="project-tag">Spring AI</span><span class="project-tag">Live</span></div>
-        <div class="project-title">Document Talk - RAG-Based AI Chat</div>
-        <div class="project-desc">Live at talkswithdoc.in. Production-grade document chat system. Documents chunked, embedded, and stored in vector store. User queries matched against relevant chunks for context-aware responses.</div>
-        <a href="https://talkswithdoc.in" class="project-link" target="_blank" rel="noopener">Visit Site →</a>
-      </div>
-    </div>
-  </div>
-</section>
+      <details class="rv">
+        <summary>Is it a WordPress template?</summary>
+        <p>No. Every site is custom-coded for your business — fast, secure, and yours to keep.</p>
+      </details>
 
-<section class="section" id="contact">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-leaf" data-section="contact"></div>
-      <h2 class="section-title section-motion-glow">Contact</h2>
+      <details class="rv">
+        <summary>What about changes after launch?</summary>
+        <p>Small tweaks in the first 7 days are free. After that, pay per change or take a monthly care plan.</p>
+      </details>
+
+      <details class="rv">
+        <summary>How does payment work?</summary>
+        <p>50% advance to start, 50% when you're happy and we go live. UPI, bank transfer or a payment link — the price is fixed, no surprises.</p>
+      </details>
+
+      <details class="rv">
+        <summary>Do you provide support after launch?</summary>
+        <p>Yes — 7 days of free changes, plus optional monthly care for updates, backups and fixes.</p>
+      </details>
     </div>
-    <div class="contact-grid">
-      <div>
-        <div class="contact-item reveal">
-          <div class="contact-label"><span class="contact-icon">✉</span> Email</div>
-          <span class="contact-value copy-val" data-copy="imvijjjay@gmail.com">imvijjjay@gmail.com</span>
+  </section>
+
+  <!-- ===== Final CTA + form ===== -->
+  <section class="sec" id="contact">
+    <div class="w">
+      <div class="fin rv">
+        <h2>Ready to start? Pay 50% and I begin today.</h2>
+        <p>Free 15-minute call or demo on WhatsApp. No obligation.</p>
+
+        <div class="row">
+          <a href="#" data-wa class="bt">WhatsApp me →</a>
+          <a href="#" data-pay class="bt o">Pay 50% advance</a>
         </div>
-        <div class="contact-item reveal reveal-delay-1">
-          <div class="contact-label"><span class="contact-icon">📞</span> Phone</div>
-          <span class="contact-value contact-hidden">Available on request</span>
-        </div>
-        <div class="contact-item reveal reveal-delay-2">
-          <div class="contact-label"><span class="contact-icon">⟨⟩</span> GitHub</div>
-          <a href="https://github.com/ImVjGit" target="_blank" rel="noopener" class="contact-value contact-link">→ GitHub</a>
-        </div>
-        <div class="contact-item reveal reveal-delay-3">
-          <div class="contact-label"><span class="contact-icon">🔗</span> LinkedIn</div>
-          <a href="https://linkedin.com/in/vijay-girange-a11890240" target="_blank" rel="noopener" class="contact-value contact-link">→ LinkedIn</a>
-        </div>
-      </div>
-      <div class="contact-form reveal reveal-delay-1">
-        <form id="contactForm" action="https://formspree.io/f/mlgvlrpn" method="POST">
-          <input type="text" name="_gotcha" style="display:none">
+
+        <form class="fm" id="contactForm" action="https://formspree.io/f/mlgvlrpn" method="POST">
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
           <input type="hidden" name="_subject" value="Portfolio Contact">
-          <div class="form-group"><label class="form-label">Name</label><input type="text" class="form-input" name="name" required></div>
-          <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" name="email" required></div>
-          <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" name="message" required></textarea></div>
-          <button type="submit" class="btn btn-primary">Send</button>
+          <input name="name" placeholder="Your name" required autocomplete="name">
+          <input type="email" name="email" placeholder="Email" required autocomplete="email">
+          <textarea name="message" rows="3" placeholder="What do you need?" required></textarea>
+          <button type="submit" class="bt">Send message</button>
+          <p class="fm-note" id="formNote" role="status" aria-live="polite"></p>
         </form>
+
+        <p class="fin-mail">Or email <a href="mailto:imvijjjay@gmail.com">imvijjjay@gmail.com</a></p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
+</main>
 
-
-<footer class="footer">
-  <div class="footer-stats" id="footerStats">
-    <div class="footer-stat"><span class="stat-icon">👀</span><span class="stat-num" id="statVisits">0</span><span class="stat-label">Visits</span></div>
-    <div class="footer-stat"><span class="stat-icon">✉️</span><span class="stat-num" id="statEmails">0</span><span class="stat-label">Emails Sent</span></div>
-  </div>
-  <div class="footer-text">© 2026 Vijay Girange <span class="footer-toggle" id="statsToggle">📊</span></div>
+<footer class="ft w">
+  <span>© <span id="yr"></span> Vijay Girange · Pune</span>
+  <span><a href="mailto:imvijjjay@gmail.com">imvijjjay@gmail.com</a></span>
 </footer>
 
-<script src="bg-anim.js?v=2"></script>
-<script src="scatter.js?v=2"></script>
-<script src="rag-worker.js?v=2"></script>
-<script src="script.js?v=2"></script>
+<!-- Floating WhatsApp -->
+<a href="#" data-wa class="wa" aria-label="Chat on WhatsApp">CHAT</a>
+
+<script src="script.js" defer></script>
 </body>
 </html>

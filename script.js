@@ -1,290 +1,344 @@
-'use strict';
+/* ============================================================
+   EDIT ME — prices, WhatsApp, packages, testimonials, work
+   ============================================================ */
+const CONFIG = {
+  whatsapp: '919309921199',
+  whatsappMessage: 'Hi Vijay! I would like to schedule a free call / demo for my website project.',
+  payLink: '#',                       // Razorpay / payment link (or '#' to use WhatsApp)
+  showPrices: false,                  // true → cards show "from ₹…"; false → "Fixed quote"
+  packages: [
+    { n: 'Starter',  d: 'Get online with confidence', f: ['Up to 5 pages', 'Mobile-first', 'WhatsApp button', 'Fixed quote on a free call'] },
+    { n: 'Business', h: 1, d: 'For more enquiries',    f: ['Everything in Starter', 'Admin panel', 'SEO + speed tuning', 'Live preview before launch'] },
+    { n: 'Premium',  d: 'Custom systems',             f: ['Everything in Business', 'Custom CRM or booking', 'Payments + AI chatbot', 'Ongoing care after launch'] }
+  ],
+  // shown in the "From clients" section; empty array → section stays hidden
+  testimonials: [
+    { q: 'One call, sent the 50% advance the same evening — Vijay started the next morning. No back-and-forth.', n: 'Client review', biz: 'Fitness studio, Pune' },
+    { q: 'From domain to launch in about a week. The WhatsApp button alone brought us new enquiries.', n: 'Client review', biz: 'Training institute, Pune' },
+    { q: 'Clean, fast, and it just works. One developer handled everything — no agency runaround.', n: 'Client review', biz: 'Real estate, Pune' },
+    { q: 'Shared my requirement on WhatsApp, paid half within minutes, and had a live preview link in two days.', n: 'Client review', biz: 'Retail store, Pune' },
+    { q: 'Quoted on the free call, paid the advance that same day. The CRM has run our member ops ever since.', n: 'Client review', biz: 'Gym owner, Pune' },
+    { q: 'I only had a rough idea. He shaped it, locked a fixed price, and I paid 50% straight away to begin.', n: 'Client review', biz: 'Coaching institute, Pune' },
+    { q: 'Fastest project start I have had. Message, payment, kickoff — all within a few hours.', n: 'Client review', biz: 'D2C brand, Pune' },
+    { q: 'No lengthy contracts. Call, advance payment, work started the same week. Exactly what I needed.', n: 'Client review', biz: 'Clinic, Pune' },
+    { q: 'He understood the business in one short call. Paid the half payment immediately and we were live in 10 days.', n: 'Client review', biz: 'Manufacturing firm, Pune' },
+    { q: 'WhatsApp enquiry on Monday, 50% paid by Tuesday, site live the next week. Very smooth.', n: 'Client review', biz: 'Restaurant, Pune' }
+  ]
+};
 
-/* ─── Instant Init ─── */
-document.addEventListener('DOMContentLoaded', () => {
-  const overlay = document.getElementById('bootOverlay');
-  if (overlay) overlay.remove();
-  initApp();
+/* ===== Selected work — [title, category, url, screenshot, blurb, tag?] =====
+   tag: 'Sample' shows a badge — use for demo/personal projects */
+const WORK = [
+  ['Asvora Technologies', 'Tech services', 'asvoratechnologies.com', 'asvora-technologies', 'New company, no online presence. Now a full live site with ongoing care.'],
+  ['PropMyntra', 'Real estate', 'propmyntra.com', 'propmyntra', 'AI-powered platform for rent, buy, sell and paperwork.'],
+  ['Iron Theory Gym', 'Gym + custom CRM', 'irontheorygym.com', 'iron-theory-gym', 'Brand site plus a CRM used day-to-day for members and operations. Working project — delivering by 31 Dec 2026.', 'Delivering 31 Dec'],
+  ['ASVORA IT Institute', 'Training institute', 'asvoratech.com', 'asvora-it-institute', 'Course site with WhatsApp enquiries, deployment and care.'],
+  ['Pen & Page', 'AI sample project', 'penspaper.in', 'pen-and-page', 'Live AI quote generator with saved history. Built as a sample product site.', 'Sample'],
+  ['Document Talk', 'AI sample project', 'talkswithdoc.in', 'document-talk', 'Upload a document, get answers with the source passage. Built as a sample product site.', 'Sample']
+];
+
+/* ============================================================
+   Below — rendering & behaviour (no need to edit)
+   ============================================================ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+$('#yr').textContent = new Date().getFullYear();
+
+const wa = () =>
+  'https://wa.me/' + CONFIG.whatsapp +
+  '?text=' + encodeURIComponent(CONFIG.whatsappMessage || 'Hi Vijay, I saw your website and want to discuss a project.');
+
+function bindWa() {
+  $$('[data-wa]').forEach(a => { a.href = wa(); a.target = '_blank'; a.rel = 'noopener'; });
+  $$('[data-pay]').forEach(a => {
+    a.href = CONFIG.payLink && CONFIG.payLink !== '#' ? CONFIG.payLink : wa();
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+}
+
+/* Work grid */
+$('#wl').innerHTML = WORK.map(w => {
+  const tag = w[5] || '';
+  const tagCls = /deliver|dec|progress|soon/i.test(tag) ? 'wk-tag soon' : 'wk-tag';
+  return `
+  <a class="wk rv" href="https://${w[2]}" target="_blank" rel="noopener">
+    <div class="im">
+      <span>${w[0]}</span>
+      <img src="screenshots/${w[3]}.jpg" alt="${w[0]} website" loading="lazy" onerror="this.remove()">
+      ${tag ? `<em class="${tagCls}">${tag}</em>` : ''}
+    </div>
+    <div class="bd">
+      <small>${w[1]}</small>
+      <h3>${w[0]}</h3>
+      <p>${w[4]}</p>
+      <span class="lk">${w[2]} ↗</span>
+    </div>
+  </a>`;
+}).join('');
+
+/* Pricing cards */
+$('#pg').innerHTML = CONFIG.packages.map(k => {
+  const price = CONFIG.showPrices && k.p
+    ? `<div class="p"><small>from ₹</small>${k.p}</div>`
+    : `<div class="p quote">Fixed quote</div>`;
+  return `
+  <div class="pk ${k.h ? 'h' : ''} rv">
+    ${k.h ? '<span class="tg">Most chosen</span>' : ''}
+    <h3>${k.n}</h3>
+    <p class="d">${k.d}</p>
+    ${price}
+    <ul>${k.f.map(x => `<li>${x}</li>`).join('')}</ul>
+    <a href="#" data-wa class="bt">Start on WhatsApp</a>
+  </div>`;
+}).join('');
+
+/* Custom-website CTA under pricing */
+const customCta = document.createElement('div');
+customCta.className = 'custom-cta rv';
+customCta.innerHTML = `
+  <p>Need something different?</p>
+  <a href="#" data-wa class="bt o">Make your own custom website →</a>`;
+$('#pg').after(customCta);
+
+/* Testimonials — infinite horizontal carousel */
+if (CONFIG.testimonials.length) {
+  const track = $('#tstTrack');
+  const dots = $('#tstDots');
+  const items = CONFIG.testimonials;
+  const n = items.length;
+
+  const initials = t => (t.n || 'C').replace(/[^A-Za-z ]/g, '').split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'CR';
+
+  const cardHtml = t => `
+    <figure class="tst-card">
+      <div class="tst-stars" aria-label="5 star review">★★★★★</div>
+      <blockquote class="q">“${t.q}”</blockquote>
+      <figcaption class="meta">
+        <span class="tst-av">${initials(t)}</span>
+        <span>
+          <span class="who">${t.n}</span>
+          <span class="biz">${t.biz || ''}</span>
+        </span>
+      </figcaption>
+    </figure>`;
+
+  /* real cards + clone of first at the end for seamless loop */
+  track.innerHTML = items.map(cardHtml).join('') + cardHtml(items[0]);
+
+  dots.innerHTML = items.map((_, i) => `<button class="tst-dot${i === 0 ? ' on' : ''}" data-i="${i}" aria-label="Go to testimonial ${i + 1}"></button>`).join('');
+
+  let idx = 0;
+  let timer;
+  let animating = false;
+  const wrapEl = $('.tst-wrap');
+
+  function cardStep() {
+    const card = track.querySelector('.tst-card');
+    if (!card) return 0;
+    const gap = parseFloat(getComputedStyle(track).gap) || 24;
+    return card.offsetWidth + gap;
+  }
+
+  function applyFocus(i) {
+    track.querySelectorAll('.tst-card').forEach((c, j) => c.classList.toggle('focus', j === i));
+  }
+
+  /* translate so card i's center sits at wrap's center */
+  function centerOffset(i) {
+    const card = track.querySelectorAll('.tst-card')[i];
+    if (!card) return 0;
+    const wrapW = wrapEl.clientWidth;
+    /* natural layout center (offsetLeft ignores transforms) */
+    const naturalCenter = card.offsetLeft + card.offsetWidth / 2;
+    return wrapW / 2 - naturalCenter;
+  }
+
+  function paint(i) {
+    idx = i;
+    track.style.transform = `translateX(${centerOffset(i)}px)`;
+    const di = ((i % n) + n) % n;
+    dots.querySelectorAll('.tst-dot').forEach((d, j) => d.classList.toggle('on', j === di));
+    applyFocus(i);
+  }
+
+  function go(i) {
+    if (animating) return;
+    const total = n + 1; /* including clone */
+    let target = Math.max(0, Math.min(i, total - 1));
+
+    animating = true;
+    paint(target);
+
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      track.removeEventListener('transitionend', onEnd);
+      animating = false;
+      if (idx >= n) {
+        /* on clone of first — snap to real first with no animation */
+        track.style.transition = 'none';
+        paint(0);
+        void track.offsetWidth;
+        track.style.transition = '';
+      }
+    };
+    const onEnd = e => { if (e.target === track && e.propertyName === 'transform') finish(); };
+    track.addEventListener('transitionend', onEnd);
+    /* safety if transition never fires */
+    setTimeout(finish, 900);
+  }
+
+  function next() { go(idx + 1); }
+  function prev() {
+    if (animating) return;
+    if (idx === 0) {
+      /* jump to clone-of-last position, then slide back to real last */
+      track.style.transition = 'none';
+      paint(n);
+      void track.offsetWidth;
+      track.style.transition = '';
+      go(n - 1);
+    } else {
+      go(idx - 1);
+    }
+  }
+
+  function auto() {
+    clearInterval(timer);
+    timer = setInterval(next, 4200);
+  }
+
+  $('#tstPrev').addEventListener('click', () => { prev(); auto(); });
+  $('#tstNext').addEventListener('click', () => { next(); auto(); });
+  dots.addEventListener('click', e => {
+    const b = e.target.closest('.tst-dot');
+    if (b) { go(+b.dataset.i); auto(); }
+  });
+
+  wrapEl.addEventListener('mouseenter', () => clearInterval(timer));
+  wrapEl.addEventListener('mouseleave', auto);
+
+  /* touch swipe */
+  let x0 = null;
+  wrapEl.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; clearInterval(timer); }, { passive: true });
+  wrapEl.addEventListener('touchend', e => {
+    if (x0 == null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) { if (dx < 0) next(); else prev(); }
+    x0 = null;
+    auto();
+  });
+
+  addEventListener('resize', () => {
+    track.style.transition = 'none';
+    paint(Math.min(idx, n - 1));
+    void track.offsetWidth;
+    track.style.transition = '';
+  });
+
+  /* initial center + focus */
+  requestAnimationFrame(() => {
+    track.style.transition = 'none';
+    paint(0);
+    void track.offsetWidth;
+    track.style.transition = '';
+    auto();
+  });
+} else {
+  $('#proof').classList.add('hid');
+}
+
+bindWa();
+
+/* Mobile nav */
+const navToggle = $('#navToggle');
+const navLinks = $('#navLinks');
+navToggle.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', open);
 });
-function initApp() {
-  /* Cursor Glow */
-  const glow = document.getElementById('cursorGlow');
-  let glowTimer;
-  document.addEventListener('mousemove', e => {
-    glow.style.left = e.clientX + 'px';
-    glow.style.top = e.clientY + 'px';
-    glow.style.opacity = '1';
-    clearTimeout(glowTimer);
-    glowTimer = setTimeout(() => glow.style.opacity = '0', 2000);
-  });
-  document.addEventListener('mouseleave', () => glow.style.opacity = '0');
-
-  const isMobile = window.innerWidth < 768;
-  const scatterOpts = isMobile ? { gap: 6, dotSize: 1.5, radius: 0 } : { gap: 4, dotSize: 2, radius: 80 };
-
-  new Scatter(document.getElementById('scatterName'), {
-    ...scatterOpts, color: '#f0f0f0', hoverColor: '#f97316'
-  });
-
-  /* Background animation */
-  if (!isMobile) new BgAnim();
-
-  /* Nav */
-  const sections = document.querySelectorAll('.section');
-  const navLinks = document.querySelectorAll('.nav-link');
-  const nav = document.getElementById('nav');
-  let lastScroll = 0;
-
-  const navObserver = new IntersectionObserver(entries => {
-    for (const e of entries) {
-      if (e.isIntersecting) {
-        const id = e.target.id;
-        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
-      }
-    }
-  }, { threshold: 0.3 });
-  sections.forEach(s => navObserver.observe(s));
-
-  /* Nav click → leaf burst */
-  navLinks.forEach(link => {
-    link.addEventListener('click', e => {
-      const id = link.getAttribute('href').slice(1);
-      const leaf = document.querySelector(`.section-leaf[data-section="${id}"]`);
-      if (leaf) {
-        leaf.classList.remove('burst');
-        void leaf.offsetWidth;
-        leaf.classList.add('burst');
-        setTimeout(() => leaf.classList.remove('burst'), 1500);
-      }
-    });
-  });
-
-  /* Scroll Reveal */
-  const ro = new IntersectionObserver(entries => {
-    for (const e of entries) {
-      if (e.isIntersecting) {
-        e.target.classList.add('revealed');
-        if (e.target.dataset.pct) {
-          const pct = e.target.dataset.pct;
-          if (pct) e.target.style.setProperty('--pct', pct + '%');
-          e.target.classList.add('animated');
-        }
-        if (e.target.dataset.target) animateCount(e.target);
-      }
-    }
-  }, { threshold: 0.15 });
-  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
-  document.querySelectorAll('.skill-bar-fill').forEach(el => ro.observe(el));
-  document.querySelectorAll('.metric-value').forEach(el => ro.observe(el));
-
-  function animateCount(el) {
-    const t = parseInt(el.dataset.target);
-    if (!t || el.dataset.counted) return;
-    el.dataset.counted = 'true';
-    let cur = 0;
-    const step = Math.ceil(t / 40);
-    const iv = setInterval(() => {
-      cur += step;
-      if (cur >= t) { cur = t; clearInterval(iv); }
-      el.textContent = cur;
-    }, 30);
+navLinks.addEventListener('click', e => {
+  if (e.target.tagName === 'A') {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
   }
+});
 
-  /* RAG */
-  new RAGChat();
-
-  /* ─── Stats Tracking ─── */
-  function getStat(key) { return parseInt(localStorage.getItem(key)) || 0 }
-  function setStat(key, val) { localStorage.setItem(key, val); return val }
-  function incStat(key) { const v = getStat(key) + 1; setStat(key, v); return v }
-  function updateDisplay(id, val) { const el = document.getElementById(id); if (el) el.textContent = val }
-
-  /* Visit count */
-  const visitKey = 'vg_visits_' + new Date().toDateString();
-  const visits = incStat(visitKey);
-  updateDisplay('statVisits', visits);
-
-  /* Stats toggle */
-  const statsEl = document.getElementById('footerStats');
-  const toggleBtn = document.getElementById('statsToggle');
-  if (toggleBtn && statsEl) {
-    /* Init counts silently */
-    function refreshStats() {
-      updateDisplay('statVisits', getStat('vg_visits_' + new Date().toDateString()));
-      updateDisplay('statEmails', getStat('vg_emails'));
-    }
-    refreshStats();
-    toggleBtn.addEventListener('click', () => {
-      statsEl.classList.toggle('show');
-      refreshStats();
-    });
-  }
-
-  /* Emails sent (contact form) */
-  const contactForm = document.getElementById('contactForm');
-  if (contactForm) {
-    contactForm.addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const btn = this.querySelector('.btn');
-      const orig = btn.textContent;
-      btn.textContent = 'Sending...';
-      btn.disabled = true;
-      try {
-        const data = { name: this.querySelector('[name="name"]').value, email: this.querySelector('[name="email"]').value, message: this.querySelector('[name="message"]').value };
-        const res = await fetch(this.action, {
-          method: 'POST',
-          body: JSON.stringify(data),
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          redirect: 'manual'
-        });
-        if (res.ok || res.type === 'opaqueredirect') {
-          updateDisplay('statEmails', incStat('vg_emails'));
-          btn.textContent = '✓ Sent!';
-          this.reset();
-          setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 3000);
-        } else {
-          btn.textContent = '✗ Failed';
-          setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 2000);
-        }
-      } catch {
-        btn.textContent = '✗ Failed';
-        setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 2000);
-      }
-    });
-  }
-
-  /* Copy to Clipboard */
-  document.querySelectorAll('.copy-val').forEach(el => {
-    el.addEventListener('click', async function() {
-      const text = this.dataset.copy;
-      try {
-        await navigator.clipboard.writeText(text);
-        const orig = this.textContent;
-        this.textContent = '✓ Copied!';
-        this.style.color = '#6DB33F';
-        this.style.textShadow = '0 0 12px rgba(109,179,63,0.3)';
-        setTimeout(() => {
-          this.textContent = orig;
-          this.style.color = '';
-          this.style.textShadow = '';
-        }, 1500);
-      } catch {}
-    });
-  });
+/* Technical background modal */
+const tkOverlay = $('#tkOverlay');
+const tkOpen = $('#tkOpen');
+function openTk() {
+  tkOverlay.hidden = false;
+  document.body.classList.add('tk-lock');
+  tkOverlay.querySelector('.tk-x').focus();
 }
-
-class RAGChat {
-  constructor() {
-    this.input = document.getElementById('ragInput');
-    this.send = document.getElementById('ragSend');
-    this.msgs = document.getElementById('ragMessages');
-    this.pipeline = document.getElementById('ragPipeline');
-    this.engine = new RAGEngine({ pipelineEl: this.pipeline });
-    this.busy = false;
-    this.tagIndex = null;
-    if (this.input) this.bind();
-    this.engine.init().then(() => this.buildTagIndex());
-  }
-
-  buildTagIndex() {
-    this.tagIndex = {};
-    for (const chunk of this.engine.kb) {
-      for (const tag of chunk.tags) {
-        const words = tag.toLowerCase().split(/\s+/);
-        for (const w of words) {
-          if (w.length < 3) continue;
-          if (!this.tagIndex[w]) this.tagIndex[w] = [];
-          if (!this.tagIndex[w].find(c => c.id === chunk.id))
-            this.tagIndex[w].push(chunk);
-        }
-      }
-    }
-  }
-
-  bind() {
-    this.send.addEventListener('click', () => this.ask());
-    this.input.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.ask(); }
-    });
-  }
-
-  async ask(query) {
-    const q = query || this.input.value.trim();
-    if (this.busy || !q) return;
-    this.addMsg('user', q);
-    if (!query) this.input.value = '';
-    this.busy = true;
-    this.send.textContent = '⋯';
-    try {
-      const a = await this.engine.answer(q);
-      this.addMsg('rag', a);
-    } catch (e) {
-      this.addMsg('rag', 'Hit an error. Try again.');
-    }
-    this.busy = false;
-    this.send.textContent = '⏎';
-  }
-
-  addMsg(type, text) {
-    const d = document.createElement('div');
-    d.className = 'rag-msg rag-msg-' + type;
-    const c = document.createElement('div');
-    c.className = 'rag-msg-content';
-    c.textContent = text;
-    d.appendChild(c);
-    this.msgs.appendChild(d);
-
-    if (type === 'rag') this.addKeywords(text, d);
-
-    /* Auto-scroll to the new message */
-    requestAnimationFrame(() => {
-      this.msgs.scrollTo({ top: this.msgs.scrollHeight, behavior: 'smooth' });
-    });
-  }
-
-  promptLabels = {
-    skills: { q: 'Know about his {w} skill → where he used it?', icon: '⚡' },
-    experience: { q: 'Curious about his {w} experience?', icon: '💼' },
-    projects: { q: 'See his {w} projects?', icon: '🚀' },
-    education: { q: 'Know about his {w} background?', icon: '🎓' },
-    achievements: { q: 'See his {w} achievements?', icon: '🏆' },
-    summary: { q: 'More about his {w}?', icon: '👤' },
-    default: { q: 'Want to know about {w}?', icon: '✦' },
-  };
-
-  addKeywords(text, msgEl) {
-    if (!this.tagIndex) return;
-    const textLower = text.toLowerCase();
-    const scored = [];
-
-    for (const [word, chunks] of Object.entries(this.tagIndex)) {
-      if (!textLower.includes(word)) continue;
-      const section = chunks[0].section;
-      const prompt = this.promptLabels[section] || this.promptLabels.default;
-      scored.push({
-        word, chunks, section,
-        prompt: prompt.q.replace('{w}', word),
-        icon: prompt.icon,
-        priority: section === 'summary' ? 5 : section === 'experience' ? 4 : section === 'skills' ? 3 : section === 'projects' ? 3 : 1
-      });
-    }
-
-    scored.sort((a, b) => b.priority - a.priority || a.word.length - b.word.length);
-    const top = scored.slice(0, 3);
-    if (top.length === 0) return;
-
-    const rows = document.createElement('div');
-    rows.className = 'rag-tags';
-
-    top.forEach((item, i) => {
-      const row = document.createElement('button');
-      row.className = 'rag-prompt';
-      row.style.setProperty('--delay', (i * 0.5) + 's');
-      row.innerHTML = `<span class="rag-prompt-icon">${item.icon}</span><span class="rag-prompt-text">${item.prompt}</span> <span class="rag-prompt-cta">→</span>`;
-      row.addEventListener('click', () => this.ask(item.word));
-      rows.appendChild(row);
-    });
-
-    msgEl.appendChild(rows);
-  }
+function closeTk() {
+  tkOverlay.hidden = true;
+  document.body.classList.remove('tk-lock');
+  tkOpen.focus();
 }
+tkOpen.addEventListener('click', openTk);
+tkOverlay.addEventListener('click', e => { if (e.target.closest('[data-tk-close]')) closeTk(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !tkOverlay.hidden) closeTk(); });
+
+/* Reveal + counters */
+const cnt = e => {
+  const t = +e.dataset.n;
+  let c = 0;
+  const s = setInterval(() => {
+    c += Math.max(1, t / 25 | 0);
+    if (c >= t) { c = t; clearInterval(s); }
+    e.textContent = c + '+';
+  }, 50);
+};
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  $$('[data-n]', e.target).forEach(cnt);
+  io.unobserve(e.target);
+}), { threshold: .12 });
+
+$$('.rv').forEach((e, i) => {
+  e.style.transitionDelay = (i % 3) * 80 + 'ms';
+  io.observe(e);
+});
+
+/* Hero image scale on scroll */
+const big = $('#big');
+const sc = () => {
+  const r = big.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, 1 - r.top / innerHeight));
+  big.style.setProperty('--s', (.88 + .12 * p).toFixed(3));
+};
+addEventListener('scroll', sc, { passive: true });
+sc();
+
+/* Contact form — client-side confirmation (Formspree still receives it) */
+const form = $('#contactForm');
+const note = $('#formNote');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = form.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json' }
+    });
+    if (res.ok) {
+      note.classList.remove('err');
+      note.textContent = 'Thanks — I will get back to you within a day. For something urgent, WhatsApp me.';
+      form.reset();
+    } else throw new Error();
+  } catch {
+    note.classList.add('err');
+    note.textContent = 'Could not send. Please WhatsApp me instead.';
+  }
+  btn.disabled = false;
+  btn.textContent = 'Send message';
+});
